@@ -7,7 +7,7 @@
 - **After each sub-step, in this order**:
   1. Run Pint and the tests.
   2. Commit to `staging` and push.
-  3. Tick the sub-step in **Progress** below, add its browser checks to `docs/QA.md` (same style: short checkbox steps), rebuild the client PDF with `php docs/build-qa-pdf.php`, and commit all three.
+  3. Tick the sub-step in **Progress** below, add its browser checks to `docs/QA.md` (same style: short checkbox steps), update `docs/QA-client.md` too if the change is something the client should try, rebuild both client PDFs with `php docs/build-qa-pdf.php`, and commit all three.
   4. Tell Henry, briefly, what changed and what to test in the browser.
   5. **Stop and wait for his OK.** Do not start the next sub-step on your own.
 - **End of a group** (all of A, all of B, …): ask "Group X done. Merge `staging` into `main` and push?" Merge only on a yes, and use `--no-ff`.
@@ -238,6 +238,7 @@ Goal: make it easy for Google AI Overviews, ChatGPT search, Perplexity and Copil
   - locally generated branded placeholder images. Never hotlink.
 
 ## Deploy (host decided at H1)
+**Decided: Heroku** (Henry, 2026-11-21). H1 builds the Heroku kit only: Procfile/release, JawsDB, R2 media (league/flysystem-aws-s3-v3), `LOG_CHANNEL=errorlog`, `SESSION_SECURE_COOKIE`, worker dyno running `schedule:work` (which also runs the queue), first-install seeding. Timezone: Nigerian time (`Africa/Lagos`, Henry 2026-11-21). Proxies are already trusted and https is forced in production.
 - **Both hosts**: run `npm run build`. Production `.env` sets `APP_ENV=production` and `APP_DEBUG=false`. HTTPS is forced in production.
 - **Namecheap shared (no SSH)**:
   - Build locally: `composer install --no-dev -o` and `npm run build`, then zip without `node_modules`, `.env` and tests (`deploy/build.ps1`).
@@ -304,11 +305,11 @@ Tick each sub-step (`[x]`) when it's done and committed. At the end of each grou
 **F. SEO, AEO/GEO and speed**
 - [x] F1. `<x-seo>`, sitemap, Organization/WebSite/Article/FAQ structured data, GA4 / Search Console / Bing output from settings.
 - [x] F2. AEO/GEO: AI & search engines settings tab, dynamic `robots.txt` with AI crawler switches, `/llms.txt`, IndexNow.
-- [ ] F3. Response cache + busting, image `srcset`, indexes, eager loading, Lighthouse pass.
+- [x] F3. Response cache + busting, image `srcset`, indexes, eager loading, Lighthouse pass. (Lighthouse scores waived by Henry, 2026-11-21.)
 
 **G. Content and QA**
 - [x] G1. `DemoSeeder` with placeholder images; full local click-through.
-- [ ] G2. Full test pass: every form, link, filter and apply link, on phone, tablet and desktop.
+- [x] G2. Full test pass: every form, link, filter and apply link, on phone, tablet and desktop.
 
 **H. Launch**
 - [ ] H1. Choose the host and build its deploy kit (Namecheap Maintenance/install pages + `build.ps1`, or Heroku config), plus `DEPLOY.md`.
