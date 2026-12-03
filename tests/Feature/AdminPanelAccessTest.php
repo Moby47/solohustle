@@ -21,6 +21,13 @@ test('admins can open the dashboard', function () {
         ->assertOk();
 });
 
+test('the owner can open their profile to change name, email and password', function () {
+    $this->actingAs(User::factory()->admin()->create())
+        ->get('/admin/profile')
+        ->assertOk()
+        ->assertSee('Password');
+});
+
 test('writers cannot open the admin panel', function () {
     $this->actingAs(User::factory()->create())
         ->get('/admin')
