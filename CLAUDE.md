@@ -309,7 +309,7 @@ Tick each sub-step (`[x]`) when it's done and committed. At the end of each grou
 
 **G. Content and QA**
 - [x] G1. `DemoSeeder` with placeholder images; full local click-through.
-- [ ] G2. Full test pass: every form, link, filter and apply link, on phone, tablet and desktop.
+- [x] G2. Full test pass: every form, link, filter and apply link, on phone, tablet and desktop.
 
 **H. Launch**
 - [ ] H1. Choose the host and build its deploy kit (Namecheap Maintenance/install pages + `build.ps1`, or Heroku config), plus `DEPLOY.md`.
