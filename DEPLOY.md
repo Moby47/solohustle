@@ -41,7 +41,7 @@ heroku config:set `
   APP_NAME="Solo Hustle" APP_ENV=production APP_DEBUG=false `
   APP_KEY="<output of: php artisan key:generate --show>" `
   APP_URL="https://solohustle-<id>.herokuapp.com" APP_TIMEZONE=Africa/Lagos `
-  LOG_CHANNEL=errorlog LOG_LEVEL=info `
+  DB_CONNECTION=mysql LOG_CHANNEL=errorlog LOG_LEVEL=info `
   CACHE_STORE=file SESSION_DRIVER=cookie SESSION_SECURE_COOKIE=true QUEUE_CONNECTION=sync `
   MAIL_MAILER=log MAIL_FROM_ADDRESS="hello@<your-domain>" `
   MEDIA_DISK=media_s3 MEDIA_S3_REGION=auto `
