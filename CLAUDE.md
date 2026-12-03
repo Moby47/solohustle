@@ -265,6 +265,8 @@ Goal: make it easy for Google AI Overviews, ChatGPT search, Perplexity and Copil
   - `queue:prune-failed` weekly
   - record the last-run timestamp
 
+**Live status (2026-12-03):** Heroku app `solohustle` (EU) is running at https://solohustle-bf75d9ba46f8.herokuapp.com with JawsDB, Scheduler and R2; essentials seeded; a verified test writer exists (delete before launch). The client has a live-test PDF (`docs/LIVE-TEST.md`, built with logins from the git-ignored `docs/live-credentials.json`; never commit either output). Open items are tracked in `DEPLOY.md` → *The live app*.
+
 ## Build order and Progress
 Tick each sub-step (`[x]`) when it's done and committed. At the end of each group, ask to merge into `main`.
 
@@ -313,7 +315,7 @@ Tick each sub-step (`[x]`) when it's done and committed. At the end of each grou
 
 **H. Launch**
 - [x] H1. Choose the host and build its deploy kit (Namecheap Maintenance/install pages + `build.ps1`, or Heroku config), plus `DEPLOY.md`.
-- [ ] H2. Go live: SSL, cron/worker, emails, uploads, Search Console + Bing Webmaster, sitemap submitted, IndexNow on, "discourage search engines" switched off.
+- [ ] H2. Go live: SSL, cron/worker, emails, uploads, Search Console + Bing Webmaster, sitemap submitted, IndexNow on, "discourage search engines" switched off. *(In progress: live on herokuapp.com with uploads and SSL; scheduler jobs, Brevo, domain and launch switches remain.)*
 - [ ] H3. Handover PDF for the owner (large text): jobs, articles, reviews, pages, menus, homepage, connecting Brevo and Google.
 
 ## Tests (key rules only)

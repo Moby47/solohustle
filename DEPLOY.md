@@ -3,6 +3,25 @@
 Setup chosen (Henry, 2026-12-03): **Basic web dyno + JawsDB free + Heroku Scheduler (free) + Cloudflare R2 (free) for uploads.**
 No worker dyno: emails are sent instantly, and background tasks run from Heroku Scheduler.
 
+## The live app (status 2026-12-03)
+
+| | |
+|---|---|
+| App | `solohustle`, region EU, Basic web dyno |
+| Address | https://solohustle-bf75d9ba46f8.herokuapp.com (custom domain still to come) |
+| Add-ons | JawsDB `kitefin` (free), Heroku Scheduler (free) |
+| Uploads | Cloudflare R2 bucket `solohustle-media`, public at `https://pub-56c18c7450df4a709bf4218c377a5366.r2.dev` |
+| Seeded | Essentials (owner `solohustlehub@gmail.com`, pages, categories, job categories, regions) |
+| Test account | `writer@solohustle.test` (verified test writer). **Delete before launch.** |
+| Logins | Kept only in the git-ignored `docs/live-credentials.json` and the client's live-test PDF |
+
+**Still to do**
+- [ ] Add the three Heroku Scheduler jobs (table below). Until then, nightly job closing and scheduled-article announcements don't run.
+- [ ] Rotate the R2 API token (the first one was shared in chat), then update `MEDIA_S3_KEY` / `MEDIA_S3_SECRET`.
+- [ ] Brevo email in Site settings (writer sign-up, password reset and all notification emails depend on it).
+- [ ] Custom domain, then update `APP_URL`.
+- [ ] Launch day: Search Console + Bing, submit the sitemap, IndexNow on, "discourage search engines" off, delete the test writer.
+
 ## What runs where
 
 | Job | How |

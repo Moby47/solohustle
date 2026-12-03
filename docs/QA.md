@@ -372,3 +372,17 @@ A full review found and fixed these. Please re-check the ones you can see:
 - [ ] `/career?page=99` (a page number past the end) shows "not found" instead of an empty category; the job list jumps back to page 1.
 - [ ] A contact message containing `[text](link)` arrives in your email as plain text, not as a clickable link.
 - [ ] Developer: links are forced to https on the live site and Heroku's proxy is trusted; after a newsletter sign-up, visitors are only ever sent back to this site.
+
+---
+
+## H. Launch
+
+### H2. Live test site (Heroku)
+Client copy: `Solo-Hustle-live-test.pdf` (contains logins; send privately, never commit).
+- [ ] The live address loads on a phone and a computer, with a padlock (https).
+- [ ] Owner logs in at `/admin`, changes the password under **Profile**.
+- [ ] Upload a logo in Site settings; after `heroku restart -a solohustle` it is still there (stored on R2).
+- [ ] Add a job and an article; both appear on the live site straight away.
+- [ ] Test writer logs in at `/writer`, submits an article; owner reviews and publishes it.
+- [ ] Contact form and newsletter sign-up save to Inbox / Subscribers (emails follow once Brevo is connected).
+- [ ] Developer: the three Heroku Scheduler jobs are added (`DEPLOY.md`), and `heroku logs -a solohustle` shows no errors.

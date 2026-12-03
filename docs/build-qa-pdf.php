@@ -6,6 +6,7 @@ declare(strict_types=1);
  * Builds the client PDFs from the Markdown test guides:
  *   docs/QA.md         -> docs/QA.pdf         (full, detailed checklist)
  *   docs/QA-client.md  -> docs/QA-client.pdf  (short quick test guide with the test accounts)
+ *   docs/LIVE-TEST.md  -> docs/Solo-Hustle-live-test.pdf (live site status + logins; only if docs/live-credentials.json exists; never committed)
  *
  * Usage: php docs/build-qa-pdf.php [site address]
  *   e.g. php docs/build-qa-pdf.php https://staging.solohustle.com
@@ -50,6 +51,29 @@ $documents = [
     ],
 ];
 
+// The live test guide contains passwords, so it's only built when the (git-ignored) credentials file exists,
+// and the PDF itself is git-ignored too. Send it to the client privately.
+$credentialsFile = __DIR__.'/live-credentials.json';
+
+if (is_file($credentialsFile)) {
+    $credentials = json_decode(file_get_contents($credentialsFile), true);
+
+    $documents[] = [
+        'source' => 'LIVE-TEST.md',
+        'pdf' => 'Solo-Hustle-live-test.pdf',
+        'title' => 'Live test',
+        'lead' => 'Your new website is online for testing: what\'s working, what to try, and what switches on next.',
+        'strip' => '/^# .*\R/',
+        'replace' => collect($credentials)->mapWithKeys(fn ($value, $key) => ['{{'.$key.'}}' => $value])->all(),
+        'howto' => [
+            'Your website address and logins are on the next page. Keep this document private.',
+            'Read "What\'s working now", then tick through "What to test now".',
+            '"What will work after the next steps" explains what isn\'t switched on yet, and why.',
+            'Anything odd? The last page explains what to send your developer.',
+        ],
+    ];
+}
+
 $chrome = getenv('CHROME_PATH') ?: current(array_filter([
     'C:\Program Files\Google\Chrome\Application\chrome.exe',
     'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
@@ -91,6 +115,7 @@ function renderHtml(array $document, string $siteAddress): string
 {
     $markdown = file_get_contents(__DIR__.'/'.$document['source']);
     $markdown = preg_replace($document['strip'], '', $markdown, 1);
+    $markdown = strtr($markdown, $document['replace'] ?? []);
     $markdown = str_replace(['http://solohustle.test', '[site address]'], $siteAddress, $markdown);
 
     $body = (new GithubFlavoredMarkdownConverter(['html_input' => 'escape', 'allow_unsafe_links' => false]))
