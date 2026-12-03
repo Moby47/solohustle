@@ -26,7 +26,10 @@ class SyncSubscriberToBrevo implements ShouldQueue
         public string $email,
         public ?string $name,
         public bool $subscribe,
-    ) {}
+    ) {
+        // Always in the background queue, even when emails are sent instantly (QUEUE_CONNECTION=sync on Heroku).
+        $this->onConnection('database');
+    }
 
     public function handle(Brevo $brevo): void
     {

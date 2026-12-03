@@ -7,6 +7,7 @@ use App\Filament\Pages\ManageSettings;
 use App\Filament\Resources\Jobs\Pages\CreateJob;
 use App\Filament\Resources\Jobs\Pages\EditJob;
 use App\Jobs\PingIndexNow;
+use App\Jobs\SyncSubscriberToBrevo;
 use App\Livewire\JobDirectory;
 use App\Mail\ContactMessageReceived;
 use App\Models\Category;
@@ -168,6 +169,11 @@ test('after signing up, visitors are only ever sent back to this site', function
     $this->withHeader('referer', 'https://evil.example/phish')
         ->post('/newsletter', ['email' => 'ada@example.com', 'form_id' => 'newsletter-homepage'])
         ->assertRedirect(url('/').'#newsletter-homepage');
+});
+
+test('Brevo and IndexNow jobs always wait in the background queue, even when emails are sent instantly', function () {
+    expect((new PingIndexNow('https://example.com'))->connection)->toBe('database')
+        ->and((new SyncSubscriberToBrevo('a@example.com', null, true))->connection)->toBe('database');
 });
 
 test('page cache flushing never fails before the first page is cached', function () {
