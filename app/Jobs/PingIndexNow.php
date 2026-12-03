@@ -18,7 +18,11 @@ class PingIndexNow implements ShouldQueue
     /** @var list<int> */
     public array $backoff = [60, 600];
 
-    public function __construct(public string $url) {}
+    public function __construct(public string $url)
+    {
+        // Always in the background queue, even when emails are sent instantly (QUEUE_CONNECTION=sync on Heroku).
+        $this->onConnection('database');
+    }
 
     public function handle(): void
     {

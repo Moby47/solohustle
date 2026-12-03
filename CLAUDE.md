@@ -59,7 +59,7 @@ Client brief: `docs/Solo_Hustle_Website_Build_Brief.pdf`.
 - Search: Laravel Scout, `database` driver, using MySQL FULLTEXT. It can be swapped for Meilisearch later with no code changes.
 - Queue and cache: `database` driver.
 - Images: Intervention Image v3. Convert uploads to WebP and make sized variants.
-- Other packages: `spatie/laravel-honeypot`, `spatie/laravel-responsecache`. The sitemap is built in-house (`App\Support\SitemapBuilder`) because no `spatie/laravel-sitemap` release supports both PHP 8.3 and Laravel 13.
+- Other packages: `spatie/laravel-honeypot`, `league/flysystem-aws-s3-v3` (R2). The page cache (`App\Support\PageCache`) and the sitemap are built in-house because no `spatie/laravel-responsecache` / `spatie/laravel-sitemap` release supports both PHP 8.3 and Laravel 13.
 - Tests: Pest.
 
 ## Portability (must run on Namecheap shared *or* Heroku)
@@ -238,7 +238,7 @@ Goal: make it easy for Google AI Overviews, ChatGPT search, Perplexity and Copil
   - locally generated branded placeholder images. Never hotlink.
 
 ## Deploy (host decided at H1)
-**Decided: Heroku** (Henry, 2026-11-21). H1 builds the Heroku kit only: Procfile/release, JawsDB, R2 media (league/flysystem-aws-s3-v3), `LOG_CHANNEL=errorlog`, `SESSION_SECURE_COOKIE`, worker dyno running `schedule:work` (which also runs the queue), first-install seeding. Timezone: Nigerian time (`Africa/Lagos`, Henry 2026-11-21). Proxies are already trusted and https is forced in production.
+**Decided: Heroku** (Henry, 2026-11-21). **Plan** (Henry, 2026-12-03): Basic web dyno + JawsDB free (5 MB) + Heroku Scheduler (free, every 10 min) + Cloudflare R2 free for uploads; launch on the herokuapp.com address first. So: no worker dyno, emails sent instantly (`QUEUE_CONNECTION=sync`; Brevo/IndexNow jobs always use the `database` queue, run by Scheduler), `CACHE_STORE=file`, `SESSION_DRIVER=cookie`. Full steps in `DEPLOY.md`. H1 builds the Heroku kit only: Procfile/release, JawsDB, R2 media (league/flysystem-aws-s3-v3), `LOG_CHANNEL=errorlog`, `SESSION_SECURE_COOKIE`, worker dyno running `schedule:work` (which also runs the queue), first-install seeding. Timezone: Nigerian time (`Africa/Lagos`, Henry 2026-11-21). Proxies are already trusted and https is forced in production.
 - **Both hosts**: run `npm run build`. Production `.env` sets `APP_ENV=production` and `APP_DEBUG=false`. HTTPS is forced in production.
 - **Namecheap shared (no SSH)**:
   - Build locally: `composer install --no-dev -o` and `npm run build`, then zip without `node_modules`, `.env` and tests (`deploy/build.ps1`).
@@ -312,7 +312,7 @@ Tick each sub-step (`[x]`) when it's done and committed. At the end of each grou
 - [x] G2. Full test pass: every form, link, filter and apply link, on phone, tablet and desktop.
 
 **H. Launch**
-- [ ] H1. Choose the host and build its deploy kit (Namecheap Maintenance/install pages + `build.ps1`, or Heroku config), plus `DEPLOY.md`.
+- [x] H1. Choose the host and build its deploy kit (Namecheap Maintenance/install pages + `build.ps1`, or Heroku config), plus `DEPLOY.md`.
 - [ ] H2. Go live: SSL, cron/worker, emails, uploads, Search Console + Bing Webmaster, sitemap submitted, IndexNow on, "discourage search engines" switched off.
 - [ ] H3. Handover PDF for the owner (large text): jobs, articles, reviews, pages, menus, homepage, connecting Brevo and Google.
 
